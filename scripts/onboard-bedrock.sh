@@ -106,15 +106,6 @@ require_non_empty() {
   fi
 }
 
-resolve_path() {
-  local input_path="$1"
-  if [[ "$input_path" == /* ]]; then
-    printf '%s\n' "$input_path"
-  else
-    printf '%s/%s\n' "$PWD" "$input_path"
-  fi
-}
-
 parse_args() {
   while (($# > 0)); do
     case "$1" in
@@ -199,7 +190,11 @@ command_exists() {
 find_root_user_folder() {
   local explicit_path="$1"
   if is_non_empty_value "$explicit_path"; then
-    resolve_path "$explicit_path"
+    if [[ "$explicit_path" == /* ]]; then
+      printf '%s\n' "$explicit_path"
+    else
+      printf '%s/%s\n' "$PWD" "$explicit_path"
+    fi
     return
   fi
 
@@ -311,12 +306,6 @@ ensure_json_object() {
   fi
 }
 
-confirm_is_interactive() {
-  if [[ ! -t 0 || ! -t 1 ]]; then
-    fail 'Changing an existing target value requires interactive confirmation, but no TTY is available. Re-run this script in an interactive terminal.'
-  fi
-}
-
 confirm_change() {
   local path="$1"
   local old_value="$2"
@@ -324,7 +313,9 @@ confirm_change() {
   local answer
   local normalized_answer
 
-  confirm_is_interactive
+  if [[ ! -t 0 || ! -t 1 ]]; then
+    fail 'Changing an existing target value requires interactive confirmation, but no TTY is available. Re-run this script in an interactive terminal.'
+  fi
 
   printf 'The setting "%s" already has a different value.\n' "$path"
   printf '  Old: %s\n' "$old_value"
@@ -586,7 +577,7 @@ main() {
     local current_aws_auth_refresh
     current_aws_auth_refresh="$(json_get_raw "$WORKING_SETTINGS" 'awsAuthRefresh')"
     if [[ "$current_aws_auth_refresh" != "$desired_aws_auth_refresh" ]]; then
-      confirm_change 'awsAuthRefresh' "$(json_render_value "$WORKING_SETTINGS" 'awsAuthRefresh')" "$(json_render_value "$DESIRED_SETTINGS" 'awsAuthRefresh')"
+      confirm_change 'awsAuthRefresh' "$(json_render_value "$WORKING_SETTINGS" 'awsAuthRefresh')" "$(json_quote_string "$desired_aws_auth_refresh")"
     fi
   fi
 
@@ -597,7 +588,7 @@ main() {
     else
       for env_key in "${desired_keys[@]}"; do
         if json_path_exists "$WORKING_SETTINGS" "env.${env_key}" && [[ "$(json_get_raw "$WORKING_SETTINGS" "env.${env_key}")" != "$(desired_env_value "$env_key")" ]]; then
-          confirm_change "env.${env_key}" "$(json_render_value "$WORKING_SETTINGS" "env.${env_key}")" "$(json_render_value "$DESIRED_SETTINGS" "env.${env_key}")"
+          confirm_change "env.${env_key}" "$(json_render_value "$WORKING_SETTINGS" "env.${env_key}")" "$(json_quote_string "$(desired_env_value "$env_key")")"
         fi
       done
     fi
@@ -623,7 +614,6 @@ main() {
     chmod 600 "$settings_path"
   fi
 
-  validate_settings "$settings_path" "$settings_path" "$desired_aws_auth_refresh" "${desired_keys[@]}"
   run_claude_validation
   printf 'Please manually validate that Claude Code is using Amazon Bedrock and is working properly.\n'
 }

@@ -190,27 +190,6 @@ function ConvertTo-PlainValue {
   return $Value
 }
 
-function Clone-Value {
-  param($Value)
-
-  if ($Value -is [System.Collections.IDictionary]) {
-    $clone = [ordered]@{}
-    foreach ($key in $Value.Keys) {
-      $clone[[string]$key] = Clone-Value $Value[$key]
-    }
-    return $clone
-  }
-
-  if ($Value -is [System.Collections.IEnumerable] -and -not ($Value -is [string])) {
-    $items = @()
-    foreach ($item in $Value) {
-      $items += , (Clone-Value $item)
-    }
-    return $items
-  }
-
-  return $Value
-}
 
 function Test-JsonObject {
   param($Value)
@@ -250,12 +229,6 @@ function Compare-BaseUrlConflict {
   return -not ($ActualValue -is [string] -and $ActualValue -ceq $DesiredValue)
 }
 
-function Confirm-IsInteractive {
-  if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
-    Fail 'Changing an existing target value requires interactive confirmation, but no TTY is available. Re-run this script in an interactive terminal.'
-  }
-}
-
 function Confirm-Change {
   param(
     [string]$Path,
@@ -263,7 +236,9 @@ function Confirm-Change {
     $NewValue
   )
 
-  Confirm-IsInteractive
+  if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
+    Fail 'Changing an existing target value requires interactive confirmation, but no TTY is available. Re-run this script in an interactive terminal.'
+  }
 
   $prompt =
     "The setting `"$Path`" already has a different value.`n" +
@@ -407,7 +382,7 @@ function Build-NextSettings {
     [System.Collections.IDictionary]$DesiredEnv
   )
 
-  $nextSettings = Clone-Value $CurrentSettings
+  $nextSettings = ConvertTo-PlainValue $CurrentSettings
   $nextSettings['awsAuthRefresh'] = $DesiredAwsAuthRefresh
 
   $nextEnv = if ($nextSettings.Contains('env') -and (Test-JsonObject $nextSettings['env'])) {
@@ -550,7 +525,6 @@ function Main {
     [System.IO.File]::WriteAllText($tempPath, $serialized, [System.Text.UTF8Encoding]::new($false))
     Validate-Settings $tempPath $desiredAwsAuthRefresh $desiredEnv
     Copy-Item -LiteralPath $tempPath -Destination $settingsPath -Force
-    Validate-Settings $settingsPath $desiredAwsAuthRefresh $desiredEnv
   }
   finally {
     if (Test-Path -LiteralPath $tempPath) {
