@@ -1,0 +1,15 @@
+# Temporary or internal OS files
+.temp/
+.test-tmp/
+.DS_Store
+
+# APM dependencies
+apm_modules/
+
+# Ignoring specific agent folders, since agent files (such as skills, agents, etc.) are managed by APM
+.agents
+.agents/
+.claude/*
+!.claude/settings.local.json
+.github
+.github/

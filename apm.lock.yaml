@@ -1,0 +1,77 @@
+lockfile_version: '1'
+generated_at: '2026-06-24T11:06:21.977999+00:00'
+apm_version: 0.15.0
+dependencies:
+- repo_url: commit-ai/ponytail
+  host: github.com
+  resolved_commit: 6da37bfa7d0282522c7785759f4d2f1544015354
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/ponytail
+  - .agents/skills/ponytail-audit
+  - .agents/skills/ponytail-debt
+  - .agents/skills/ponytail-gain
+  - .agents/skills/ponytail-help
+  - .agents/skills/ponytail-review
+  - .claude/hooks/ponytail/hooks/ponytail-activate.js
+  - .claude/hooks/ponytail/hooks/ponytail-mode-tracker.js
+  - .github/hooks/ponytail-copilot-hooks.json
+  - .github/hooks/ponytail-hooks.json
+  - .github/hooks/scripts/ponytail/hooks/ponytail-activate.js
+  - .github/hooks/scripts/ponytail/hooks/ponytail-activate.js
+  - .github/hooks/scripts/ponytail/hooks/ponytail-mode-tracker.js
+  - .github/hooks/scripts/ponytail/hooks/ponytail-mode-tracker.js
+  deployed_file_hashes:
+    .claude/hooks/ponytail/hooks/ponytail-activate.js: sha256:ff7c15a7f7a8c0fdb8c0a12654fb4d5d33ee745e1e8d37afae074eebef93085a
+    .claude/hooks/ponytail/hooks/ponytail-mode-tracker.js: sha256:97c12a9038636bc1d6e583f673f1e979070b1519bd8db43bfb69f92f37fe8f5b
+    .github/hooks/ponytail-copilot-hooks.json: sha256:4ad52e6fd633e8fa1b73172da33e6b23d2b874fea94cd18a7def7a08037188a5
+    .github/hooks/ponytail-hooks.json: sha256:4ad52e6fd633e8fa1b73172da33e6b23d2b874fea94cd18a7def7a08037188a5
+    .github/hooks/scripts/ponytail/hooks/ponytail-activate.js: sha256:ff7c15a7f7a8c0fdb8c0a12654fb4d5d33ee745e1e8d37afae074eebef93085a
+    .github/hooks/scripts/ponytail/hooks/ponytail-mode-tracker.js: sha256:97c12a9038636bc1d6e583f673f1e979070b1519bd8db43bfb69f92f37fe8f5b
+  content_hash: sha256:75d8eaae5c65a6793cc5747633c6f330c9d195ba2fcddfa6122c6983643fe5b6
+- repo_url: commit-ai/trailofbits-skills
+  host: github.com
+  resolved_commit: a56045e9ae00b3506cacefea0f672aab0a1a6e3c
+  virtual_path: plugins/ask-questions-if-underspecified
+  is_virtual: true
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/ask-questions-if-underspecified
+  - .claude/skills/ask-questions-if-underspecified
+  content_hash: sha256:e800b4660f51c1ea8a1beeef2819ad1537479284f977da0ef68067bce6fee2b0
+- repo_url: commit-ai/trailofbits-skills
+  host: github.com
+  resolved_commit: a56045e9ae00b3506cacefea0f672aab0a1a6e3c
+  virtual_path: plugins/gh-cli
+  is_virtual: true
+  package_type: marketplace_plugin
+  deployed_files:
+  - .claude/hooks/gh-cli/hooks/cleanup-clones.sh
+  - .claude/hooks/gh-cli/hooks/cleanup-clones.sh
+  - .claude/hooks/gh-cli/hooks/intercept-github-curl.sh
+  - .claude/hooks/gh-cli/hooks/intercept-github-curl.sh
+  - .claude/hooks/gh-cli/hooks/intercept-github-fetch.sh
+  - .claude/hooks/gh-cli/hooks/intercept-github-fetch.sh
+  - .claude/hooks/gh-cli/hooks/persist-session-id.sh
+  - .claude/hooks/gh-cli/hooks/persist-session-id.sh
+  - .claude/hooks/gh-cli/hooks/setup-shims.sh
+  - .claude/hooks/gh-cli/hooks/setup-shims.sh
+  - .github/hooks/gh-cli-hooks.json
+  - .github/hooks/scripts/gh-cli/hooks/cleanup-clones.sh
+  - .github/hooks/scripts/gh-cli/hooks/intercept-github-curl.sh
+  - .github/hooks/scripts/gh-cli/hooks/intercept-github-fetch.sh
+  - .github/hooks/scripts/gh-cli/hooks/persist-session-id.sh
+  - .github/hooks/scripts/gh-cli/hooks/setup-shims.sh
+  deployed_file_hashes:
+    .claude/hooks/gh-cli/hooks/cleanup-clones.sh: sha256:9a2a511221d3b7228ec80d8adc7c82a3f68ca164c5f29540cc2c66cfc21c8ad9
+    .claude/hooks/gh-cli/hooks/intercept-github-curl.sh: sha256:b475e5164e6101bc6b67114692b56ff79bae82da68bc6d30e24e354b629c045b
+    .claude/hooks/gh-cli/hooks/intercept-github-fetch.sh: sha256:48351b7d593b7b457758aa1d7bf1324fd67d71e31187bca6edb96ddd41ef0630
+    .claude/hooks/gh-cli/hooks/persist-session-id.sh: sha256:0501e00f01cdb89a2bf3c64c30127f4ba61e10b544bbede8b50906c6c382e138
+    .claude/hooks/gh-cli/hooks/setup-shims.sh: sha256:36fb5f5e662a40cd894743747ceb11ada9c24cd6c1a73a0ecd67eece58a5e1f9
+    .github/hooks/gh-cli-hooks.json: sha256:ab44f3b84997b5a331051c404cd494a8e22abf77c706798f3445f64b05b05055
+    .github/hooks/scripts/gh-cli/hooks/cleanup-clones.sh: sha256:9a2a511221d3b7228ec80d8adc7c82a3f68ca164c5f29540cc2c66cfc21c8ad9
+    .github/hooks/scripts/gh-cli/hooks/intercept-github-curl.sh: sha256:b475e5164e6101bc6b67114692b56ff79bae82da68bc6d30e24e354b629c045b
+    .github/hooks/scripts/gh-cli/hooks/intercept-github-fetch.sh: sha256:48351b7d593b7b457758aa1d7bf1324fd67d71e31187bca6edb96ddd41ef0630
+    .github/hooks/scripts/gh-cli/hooks/persist-session-id.sh: sha256:0501e00f01cdb89a2bf3c64c30127f4ba61e10b544bbede8b50906c6c382e138
+    .github/hooks/scripts/gh-cli/hooks/setup-shims.sh: sha256:36fb5f5e662a40cd894743747ceb11ada9c24cd6c1a73a0ecd67eece58a5e1f9
+  content_hash: sha256:c6675611d560f3f3369b321306fc2587d7ad069e26185631ce09ac42db37fe79

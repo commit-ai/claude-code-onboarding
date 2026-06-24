@@ -1,0 +1,14 @@
+name: claude-code-onboarding
+version: 1.0.0
+description: Scripts for onboarding Claude Code, to ease the Claude Code onboarding and setup for customers
+includes: auto
+targets:
+- copilot
+- claude
+dependencies:
+  apm:
+  - commit-ai/ponytail
+  - commit-ai/trailofbits-skills/plugins/ask-questions-if-underspecified
+  - commit-ai/trailofbits-skills/plugins/gh-cli
+  mcp: []
+scripts: {}
