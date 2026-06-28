@@ -7,8 +7,8 @@ Replace the current Node-backed Bedrock onboarding flow with a non-JavaScript ve
 ## Approach
 
 1. Keep the split by platform instead of forcing one cross-platform script.
-2. macOS: implement `onboard-bedrock.sh` with bash plus native `plutil` for JSON parsing and writing.
-3. Windows 11: implement `onboard-bedrock.ps1` for the real logic, with no `.cmd` launcher.
+2. macOS: implement `onboard-bedrock-full.sh` with bash plus native `plutil` for JSON parsing and writing.
+3. Windows 11: implement `onboard-bedrock-full.ps1` for the real logic, with no `.cmd` launcher.
 4. Keep the native scripts alongside the current Node-backed flow temporarily instead of replacing it in the same change.
 5. Update docs to describe the native scripts and their built-in requirements.
 6. Validate the happy path and key failure paths with the smallest existing command-line checks available in this repo.

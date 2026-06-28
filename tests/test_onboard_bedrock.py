@@ -41,9 +41,9 @@ class ScriptVariant:
 class BashVariant(ScriptVariant):
     def availability(self) -> tuple[bool, str]:
         if shutil.which("bash") is None:
-            return False, "bash is required to run onboard-bedrock.sh"
+            return False, "bash is required to run onboard-bedrock-full.sh"
         if shutil.which("plutil") is None:
-            return False, "plutil is required to run onboard-bedrock.sh"
+            return False, "plutil is required to run onboard-bedrock-full.sh"
         return True, ""
 
     def command(self, script_args: list[str]) -> list[str]:
@@ -59,7 +59,7 @@ class PowerShellVariant(ScriptVariant):
     def availability(self) -> tuple[bool, str]:
         runner = self._runner()
         if runner is None:
-            return False, "pwsh or powershell is required to run onboard-bedrock.ps1"
+            return False, "pwsh or powershell is required to run onboard-bedrock-full.ps1"
         return True, ""
 
     def command(self, script_args: list[str]) -> list[str]:
@@ -644,14 +644,14 @@ class NativeOnboardingScriptTestMixin:
 class TestOnboardBedrockBash(NativeOnboardingScriptTestMixin, unittest.TestCase):
     variant = BashVariant(
         name="bash",
-        script_path=ONBOARDING_DIR / "onboard-bedrock.sh",
+        script_path=ONBOARDING_DIR / "onboard-bedrock-full.sh",
     )
 
 
 class TestOnboardBedrockPowerShell(NativeOnboardingScriptTestMixin, unittest.TestCase):
     variant = PowerShellVariant(
         name="powershell",
-        script_path=ONBOARDING_DIR / "onboard-bedrock.ps1",
+        script_path=ONBOARDING_DIR / "onboard-bedrock-full.ps1",
     )
 
 
